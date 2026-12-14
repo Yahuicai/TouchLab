@@ -73,6 +73,8 @@ def main():
 
     objs = []
     src = os.path.join(ROOT, "hardware", "print", "stl") if LAYOUT else ASM
+    if os.environ.get("TL_DIR"):  # 只渲染 hardware/assembly 下某个子目录（如 xy 对比方案）
+        src = os.path.join(ASM, os.environ["TL_DIR"])
     cursor_x, cursor_y, row_h = 0.0, 0.0, 0.0
     paths = glob.glob(os.path.join(src, "*.stl"))
     if EXTRA and not LAYOUT:
