@@ -1,0 +1,20 @@
+docs/01-技术路线.md
+  s_2902dafc187209::t_9739f10251b1a9 52-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "584a0de892f83ab221942bf60f10d61ae509f5eb",
+  "prompts": {},
+  "logical_commit_id": "584a0de892f83ab221942bf60f10d61ae509f5eb",
+  "sessions": {
+    "s_2902dafc187209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1af2df2c-1323-4a67-9051-412d485dcba3",
+        "model": "unknown"
+      },
+      "human_author": "caiyahui.cyrus <caiyahui.cyrus@bigo.sg>"
+    }
+  }
+}
