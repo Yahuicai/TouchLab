@@ -20,6 +20,7 @@ SAMPLES = int(os.environ.get("TL_SAMPLES", "96"))
 RES = int(os.environ.get("TL_RES", "2000"))
 PREFIX = os.environ.get("TL_PREFIX", "TouchLab-整机")
 ONLY = os.environ.get("TL_ONLY", "")  # 只导入文件名含此串的网格（调试用）
+EXTRA = os.environ.get("TL_EXTRA", "")  # 额外加载的网格目录（相对 hardware/assembly），如 overhead
 LAYOUT = os.environ.get("TL_LAYOUT", "")  # 非空时改为渲染 hardware/print/stl 下全部打印件的平铺图
 TIP = Vector((98.2, 4.4, 12.0))           # 触头附近，detail 视角对准这里
 
@@ -38,6 +39,10 @@ MATS = [
     ("servo_lift", (0.10, 0.25, 0.65), 0.45, 0.0),
     ("electronics", (0.05, 0.35, 0.20), 0.5, 0.1),
     ("other", (0.05, 0.35, 0.20), 0.5, 0.1),
+    ("stand", (0.10, 0.10, 0.11), 0.35, 0.85),        # 俯拍支架：黑色金属
+    ("camera", (0.06, 0.06, 0.07), 0.45, 0.0),
+    ("lens", (0.02, 0.03, 0.08), 0.05, 0.3),
+    ("fov", (0.98, 0.75, 0.10), 0.4, 0.0),           # 视野线：琥珀色
     ("phone_screen", (0.02, 0.02, 0.03), 0.08, 0.0),
     ("phone", (0.30, 0.32, 0.36), 0.35, 0.6),
     ("tip", (0.20, 0.20, 0.22), 0.9, 0.0),            # 导电布头：黑灰
@@ -69,7 +74,10 @@ def main():
     objs = []
     src = os.path.join(ROOT, "hardware", "print", "stl") if LAYOUT else ASM
     cursor_x, cursor_y, row_h = 0.0, 0.0, 0.0
-    for path in sorted(glob.glob(os.path.join(src, "*.stl")), key=lambda p: ("T2" in p, p)):
+    paths = glob.glob(os.path.join(src, "*.stl"))
+    if EXTRA and not LAYOUT:
+        paths += glob.glob(os.path.join(ASM, EXTRA, "*.stl"))
+    for path in sorted(paths, key=lambda p: ("T2" in p, p)):
         base = os.path.splitext(os.path.basename(path))[0]
         if LAYOUT:
             base = "print-" + base
@@ -80,7 +88,7 @@ def main():
         o.name = base
         key = base.split("-", 1)[1] if "-" in base else base
         spec = next((s for s in MATS if key.startswith(s[0]) or s[0] in key), ("x", (0.6, 0.6, 0.6), 0.5, 0.0))
-        emit = 0.6 if "workspace" in key else 0.0
+        emit = 0.6 if ("workspace" in key or "fov" in key) else 0.0
         o.data.materials.append(material(base, spec[1], spec[2], spec[3], emit))
         bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
         if LAYOUT:  # 平铺：一行放满 230 mm 换行，件间隔 12 mm
@@ -140,6 +148,7 @@ def main():
         "front": ((0.0, -2.0, 0.35), 60, (RES, int(RES * 0.6))),
         "back": ((-1.2, 1.5, 1.0), 50, (RES, int(RES * 0.72))),
         "detail": ((1.0, -1.2, 0.55), 60, (RES, int(RES * 0.75))),
+        "side": ((0.25, -1.6, 0.55), 50, (RES, int(RES * 0.8))),
     }
     os.makedirs(OUT, exist_ok=True)
     for v in views:
