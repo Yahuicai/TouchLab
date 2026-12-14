@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""俯拍方案的示意件（只用于渲染，不打印）：桌面悬臂支架 + 俯拍摄像头 + 侧拍摄像头 + 视野线。
+"""俯拍方案的示意件（只用于渲染，不打印）：一个桌面悬臂支架，横臂挂俯拍摄像头，
+立柱下段夹侧拍摄像头（不另用三脚架），外加视野线。
 
 外形按常见的桌面 1/4 悬臂支架和夹显示器的摄像头近似，不是具体商品的精确尺寸。
 坐标与整机一致（装配坐标，Z 朝上，桌面 Z=-9.35）。输出到 hardware/assembly/overhead/。
@@ -62,19 +63,20 @@ def main():
     lines = [cyl_between((CX, CY, CAM_Z - 1.5), (x, y, SCREEN_Z + 0.3), 0.6) for x, y in corners]
     export_stl(Compound(lines), os.path.join(OUT, "scene-fov.stl"))
 
-    # 侧拍摄像头：放在手机 +Y 端外侧的小三脚架上，低角度对着触头
+    # 侧拍摄像头：夹在同一根立柱下段，低角度对着触头
     tip = (98.2, 4.4, SCREEN_Z + 4)
-    side = (150.0, 120.0, 45.0)
+    side = (POLE[0] - 22.0, POLE[1] + 4.0, 55.0)
     d = Vector(*tip) - Vector(*side)
     yaw = math.degrees(math.atan2(d.Y, d.X))
     pitch = math.degrees(math.atan2(-d.Z, math.hypot(d.X, d.Y)))
     body = Box(26, 60, 24)
     body = Rot(0, pitch, yaw) * body
     body = Pos(*side) * body
-    tri = [cyl_between((side[0] + 30 * math.cos(math.radians(a)), side[1] + 30 * math.sin(math.radians(a)), DESK),
-                       (side[0], side[1], side[2] - 13), 2.2) for a in (30, 150, 270)]
+    clamp = cyl_between((POLE[0] - 10, side[1], side[2]), (POLE[0] + 10, side[1], side[2]), 0.1)  # 占位
+    clamp = Pos(POLE[0], POLE[1], side[2] - 8) * Cylinder(11, 16, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    bracket = cyl_between((POLE[0] - 9, POLE[1], side[2]), (side[0] + 8, side[1], side[2]), 3.5)
     export_stl(Compound([body]), os.path.join(OUT, "scene-camera_side.stl"))
-    export_stl(Compound(tri), os.path.join(OUT, "scene-stand_side.stl"))
+    export_stl(Compound([clamp, bracket]), os.path.join(OUT, "scene-stand_clamp.stl"))
     print("俯拍镜头中心", (round(CX, 1), round(CY, 1), round(CAM_Z, 1)), "离屏", round(CAM_Z - SCREEN_Z), "mm")
 
 
