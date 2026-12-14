@@ -1,0 +1,24 @@
+hardware/README.md
+  s_2902dafc187209::t_effea132e4b6b5 17-25
+hardware/scripts/build_overhead_scene.py
+  s_2902dafc187209::t_9bae5a4fc2ddb7 1-82
+hardware/scripts/render_blender.py
+  s_2902dafc187209::t_fec891e5619352 23,42-45,77-80,91,151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d8e9f7e7effc15c050e7f3afa624fe554c492118",
+  "prompts": {},
+  "logical_commit_id": "d8e9f7e7effc15c050e7f3afa624fe554c492118",
+  "sessions": {
+    "s_2902dafc187209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1af2df2c-1323-4a67-9051-412d485dcba3",
+        "model": "unknown"
+      },
+      "human_author": "caiyahui.cyrus <caiyahui.cyrus@bigo.sg>"
+    }
+  }
+}
