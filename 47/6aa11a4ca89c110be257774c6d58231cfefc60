@@ -1,0 +1,28 @@
+docs/01-技术路线.md
+  s_2902dafc187209::t_3e9d7cc1393c57 31-51
+hardware/README.md
+  s_2902dafc187209::t_911afd74646198 22
+hardware/scripts/build_overhead_scene.py
+  s_2902dafc187209::t_8ec3c9087a9275 2-3
+hardware/scripts/build_xy_concept.py
+  s_2902dafc187209::t_42774cc21cefd0 1-125
+hardware/scripts/render_blender.py
+  s_2902dafc187209::t_be9cbe99d3f72f 76-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "476aa11a4ca89c110be257774c6d58231cfefc60",
+  "prompts": {},
+  "logical_commit_id": "476aa11a4ca89c110be257774c6d58231cfefc60",
+  "sessions": {
+    "s_2902dafc187209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1af2df2c-1323-4a67-9051-412d485dcba3",
+        "model": "unknown"
+      },
+      "human_author": "caiyahui.cyrus <caiyahui.cyrus@bigo.sg>"
+    }
+  }
+}
