@@ -1,0 +1,20 @@
+docs/03-XY配件清单.md
+  s_2902dafc187209::t_858c763555e84e 42-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2564aa4b099d6532808275dd32e6c68fa397cbfd",
+  "prompts": {},
+  "logical_commit_id": "2564aa4b099d6532808275dd32e6c68fa397cbfd",
+  "sessions": {
+    "s_2902dafc187209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1af2df2c-1323-4a67-9051-412d485dcba3",
+        "model": "unknown"
+      },
+      "human_author": "caiyahui.cyrus <caiyahui.cyrus@bigo.sg>"
+    }
+  }
+}
