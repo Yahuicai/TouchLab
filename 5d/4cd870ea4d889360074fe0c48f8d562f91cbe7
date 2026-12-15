@@ -1,0 +1,22 @@
+README.md
+  s_2902dafc187209::t_1dcfd2c11b4dfe 3,21,33-34,36-37
+docs/02-采购与打印.md
+  s_2902dafc187209::t_17afc6354346f8 25,32-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5d4cd870ea4d889360074fe0c48f8d562f91cbe7",
+  "prompts": {},
+  "logical_commit_id": "5d4cd870ea4d889360074fe0c48f8d562f91cbe7",
+  "sessions": {
+    "s_2902dafc187209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1af2df2c-1323-4a67-9051-412d485dcba3",
+        "model": "unknown"
+      },
+      "human_author": "caiyahui.cyrus <caiyahui.cyrus@bigo.sg>"
+    }
+  }
+}
